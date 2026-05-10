@@ -73,6 +73,7 @@ if [ "${GENERATE_SETTINGS:-true}" != "false" ]; then
         --arg name             "${SERVER_NAME}" \
         --arg password         "${SERVER_PASSWORD:-}" \
         --argjson maxplayers   "${MAX_PLAYERS:-10}" \
+        --arg islandid         "${WORLD_ISLAND_ID:-}" \
         '
         .ServerDescription_Persistent.P2pProxyAddress = $proxy |
         if $invite != "" then .ServerDescription_Persistent.InviteCode = $invite else . end |
@@ -88,7 +89,8 @@ if [ "${GENERATE_SETTINGS:-true}" != "false" ]; then
             .ServerDescription_Persistent.IsPasswordProtected = false |
             .ServerDescription_Persistent.Password = ""
         end |
-        .ServerDescription_Persistent.MaxPlayerCount = $maxplayers
+        .ServerDescription_Persistent.MaxPlayerCount = $maxplayers |
+        if $islandid != "" then .ServerDescription_Persistent.WorldIslandId = $islandid else . end
         ' > "${SERVER_DESC}.tmp" && mv "${SERVER_DESC}.tmp" "$SERVER_DESC"
     LogSuccess "Server config patched"
 fi
